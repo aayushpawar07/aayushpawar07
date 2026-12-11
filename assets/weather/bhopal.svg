@@ -37,8 +37,8 @@
 
     <!-- Middle: Temp and Description -->
     <g transform="translate(100, 0)">
-        <text x="0" y="55" class="temp">21°C</text>
-        <text x="0" y="74" class="feels-like">Feels like 21°C</text>
+        <text x="0" y="55" class="temp">18°C</text>
+        <text x="0" y="74" class="feels-like">Feels like 17°C</text>
         <text x="0" y="96" class="desc">Smoky haze</text>
     </g>
 
@@ -46,8 +46,8 @@
     <g transform="translate(255, 0)">
         <text x="0" y="32" class="title">Bhopal, India</text>
         <text x="0" y="48" class="location">Local Time &amp; Date</text>
-        <text x="0" y="68" class="time-label" filter="url(#glow)">10:28 AM IST</text>
-        <text x="0" y="86" class="location" font-size="10">11 Dec 2026</text>
+        <text x="0" y="68" class="time-label" filter="url(#glow)">04:08 AM IST</text>
+        <text x="0" y="86" class="location" font-size="10">12 Dec 2026</text>
     </g>
 
     <!-- Far Right Statistics -->
@@ -56,6 +56,6 @@
         <text x="0" y="15" class="stat-val">59%</text>
         
         <text x="0" y="35" class="stat-lbl">💨 Wind</text>
-        <text x="0" y="50" class="stat-val">4 km/h</text>
+        <text x="0" y="50" class="stat-val">7 km/h</text>
     </g>
 </svg>
