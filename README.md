@@ -1,25 +1,46 @@
-<h1 align="center">Hi, I’m Aayush Paradkar 👋</h1>
+![Aayush Paradkar · Full Stack Developer and Freelancer · Java, Spring Boot and React](./assets/full-stack.svg)
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?size=22&amp;duration=2800&amp;pause=1400&amp;color=448AFF&amp;center=true&amp;vCenter=true&amp;width=480&amp;lines=Java+Full+Stack+Developer;Spring+Boot+%C2%B7+React+%C2%B7+MySQL" alt="Java Full Stack Developer · Spring Boot, React and MySQL">
+  <a href="https://www.linkedin.com/in/AayushParadkar/"><strong>Discuss a freelance project ↗</strong></a> &nbsp; · &nbsp;
+  <a href="#public-projects">Explore my work</a> &nbsp; · &nbsp;
+  <a href="#tech-stack">Tech stack</a>
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/AayushParadkar/">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="https://github.com/aayushpawar07?tab=repositories">All repositories</a>
-</p>
+## Hey, I’m Aayush 👋
 
-I build web applications with Java and Spring Boot on the backend and React on the frontend. I especially enjoy figuring out how a business rule should work across the database, API, and user interface.
+I’m a **full-stack developer and freelancer**. I’ve worked on freelance projects using **Java, Spring Boot**, and other stacks. I also build React dashboards, design REST APIs, and work with MySQL and Docker.
 
-In **AssessHub**, for example, submitting a test and seeing your score are two separate steps. An admin decides when to release results, and the API controls when trainees can see them.
+My favorite part of a project is figuring out what happens after someone clicks a button. When a trainee hits **Submit**, should they see their score immediately? In [AssessHub](https://github.com/aayushpawar07/CodePlannet), an admin decides when results go live. That one decision shapes both the API and the screen the trainee sees.
 
-## Selected projects
+### What I can help you build
 
-| Project | What I built | Core tools |
+- **Business applications** with separate dashboards and permissions for different teams.
+- **Backend services** with Spring Boot, API integrations, and secure sign-in.
+- **React interfaces** that turn complex workflows into forms, tables, and clear next steps.
+
+> **Have a project in mind?** [Message me on LinkedIn](https://www.linkedin.com/in/AayushParadkar/) with what you’re building, who will use it, and where you need help.
+
+## Public projects
+
+| Project | How it works | Built with |
 | --- | --- | --- |
-| [**AssessHub**](https://github.com/aayushpawar07/CodePlannet) | A platform for assigning tests, reviewing submissions, and releasing scores, with two-step sign-in by email. | Spring Security, React, MySQL |
-| [**Liquify**](https://github.com/aayushpawar07/Liquify-) | An API that turns schema requests into Liquibase migrations and applies them at runtime. | Spring Boot, Liquibase |
-| [**Job Recommendation Portal**](https://github.com/aayushpawar07/JobRecommendationPortal) | A job portal with separate permissions for students and recruiters. | Java, Spring Boot, MySQL |
+| [**AssessHub**](https://github.com/aayushpawar07/CodePlannet) | Teams assign tests, review submissions, and control when trainees see results. | Spring Security, React, MySQL |
+| [**Liquify**](https://github.com/aayushpawar07/Liquify-) | A schema change starts as an API request. The service generates and runs a Liquibase migration at runtime. | Spring Boot, Liquibase |
+| [**Job Recommendation Portal**](https://github.com/aayushpawar07/JobRecommendationPortal) | Students and recruiters sign in to the same portal with different permissions. | Java, Spring Boot, MySQL |
+
+<details>
+<summary><strong>Under the hood · How AssessHub handles results</strong></summary>
+
+1. A trainee signs in with a password and an email verification code.
+2. After the trainee submits a test, an admin reviews the submissions.
+3. The admin releases scores through `POST /api/admin/tests/{id}/release`.
+4. Trainees can now retrieve their results through `GET /api/results`.
+
+[Explore the API documentation →](https://github.com/aayushpawar07/CodePlannet#readme)
+
+</details>
+
+[Browse all repositories →](https://github.com/aayushpawar07?tab=repositories)
 
 ## Tech stack
 
