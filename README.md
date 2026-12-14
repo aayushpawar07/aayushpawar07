@@ -52,9 +52,26 @@ My favorite part of a project is figuring out what happens after someone clicks 
 - **Frontend** &nbsp; React, TypeScript, Tailwind CSS, Vite
 - **Data and infrastructure** &nbsp; MySQL, Hibernate, Liquibase, Docker
 
+## Most used languages
+
+<p align="center">
+  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=aayushpawar07&amp;theme=tokyonight" alt="Top languages by repository count">
+  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=aayushpawar07&amp;theme=tokyonight" alt="Top languages by commit count">
+</p>
+
 ## GitHub activity
 
 <p align="center">
   <img width="39.5%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=aayushpawar07&amp;theme=tokyonight" alt="GitHub stats for Aayush Paradkar">
   <img width="59%" src="https://streak-stats.demolab.com/?user=aayushpawar07&amp;theme=tokyonight&amp;hide_border=true&amp;border_radius=6" alt="Total contributions, current streak and longest streak">
+</p>
+
+### 🐍 Contribution snake
+
+![Animated snake collecting contributions from my GitHub calendar](./assets/snake.svg)
+
+### 🏆 GitHub trophies
+
+<p align="center">
+  <img width="100%" src="https://github-trophies.vercel.app/?username=aayushpawar07&amp;theme=tokyonight&amp;column=6&amp;row=1" alt="Community trophies based on my GitHub activity">
 </p>
