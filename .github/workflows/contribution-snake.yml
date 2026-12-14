@@ -1,0 +1,51 @@
+name: Refresh contribution snake
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the public contribution calendar
+        shell: python
+        run: |
+          import re
+          from pathlib import Path
+          from datetime import date
+          from urllib.request import urlopen
+          
+          url = "https://github.com/users/aayushpawar07/contributions"
+          html = urlopen(url, timeout=30).read().decode()
+          days = sorted(re.findall(r'data-date="([0-9-]+)"[^>]*data-level="([0-4])"', html))
+          if len(days) < 350:
+              raise ValueError("Incomplete contribution calendar")
+          start = date.fromisoformat(days[0][0])
+          cols = (len(days)+6)//7
+          xmax = 20+16*(cols-1)
+          path = "M20 20" + "".join(f"H{xmax if y%2==0 else 20}v16" for y in range(6)) + f"H{xmax}V140H4V20Z"
+          length = 8*(xmax-20)+272
+          svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{xmax+20}" height="156" viewBox="0 0 {xmax+20} 156"><title>Contribution snake · {days[0][0]} to {days[-1][0]}</title><rect width="100%" height="100%" rx="12" fill="#161b32"/>']
+          colors = ["#283252","#376aa0","#419cc1","#52d7c6","#acfbd7"]
+          for day,level in days:
+              x,y = divmod((date.fromisoformat(day)-start).days,7)
+              step = y*cols + (cols-1-x if y%2 else x)
+              t = (16*step+1)/length
+              fade = f'<animate attributeName="opacity" values="1;0;1;1" keyTimes="0;{t:.6f};0.98;1" calcMode="discrete" dur="25s" repeatCount="indefinite"/>' if level!="0" else ""
+              svg.append(f'<rect x="{14+x*16}" y="{14+y*16}" width="12" height="12" rx="3" fill="{colors[int(level)]}">{fade}</rect>')
+          for i in reversed(range(10)):
+              eyes = '<circle cx="3" cy="-3" r="1.5"/><circle cx="3" cy="3" r="1.5"/>' if not i else ""
+              svg.append(f'<g><circle r="{8-i*.42:.1f}" fill="{"#ffcf80" if not i else "#b494ff"}"/>{eyes}<animateMotion path="{path}" rotate="auto" begin="{-25+i*12*25/length:.4f}s" dur="25s" repeatCount="indefinite"/></g>')
+          Path("assets/snake.svg").write_text("".join(svg)+"</svg>\n")
+      - name: Save changed animation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/snake.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh contribution snake"
+          git push
